@@ -5,6 +5,11 @@ CREATE TABLE IF NOT EXISTS transactions (
     receipt_id UUID NOT NULL REFERENCES receipts (id),
     -- Chosen by the LLM from the categories table when the transaction is saved
     category_id UUID NOT NULL REFERENCES categories (id),
+    -- The currency of every amount in the transaction, from the currencies table
+    currency_id UUID NOT NULL REFERENCES currencies (id),
+    -- How the currency was detected: a symbol on the items, the merchant's location or the
+    -- default currency, or that the user chose it
+    currency_inference_reason TEXT NOT NULL,
     merchant VARCHAR(255) NOT NULL,
     transaction_date DATE NOT NULL,
     -- Derived: the sum of transaction_items.amount, calculated by the API
