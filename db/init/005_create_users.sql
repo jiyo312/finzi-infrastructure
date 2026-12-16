@@ -3,8 +3,16 @@ CREATE TABLE IF NOT EXISTS users (
     -- Not unique: two identity providers may report the same email for different accounts
     email VARCHAR(320),
     name VARCHAR(255),
+    -- Used when a receipt shows no currency clue, and preselected for a manual transaction.
+    -- Every new user starts with PHP and can change it.
+    default_currency VARCHAR(3) NOT NULL DEFAULT 'PHP'
+        REFERENCES currencies (currency_code) ON UPDATE CASCADE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- For a database created before default_currency existed; does nothing on a new one
+ALTER TABLE users
+    ADD COLUMN IF NOT EXISTS default_currency VARCHAR(3) NOT NULL DEFAULT 'PHP'
+        REFERENCES currencies (currency_code) ON UPDATE CASCADE;
 
 -- Links an external login (for example a Google account) to an internal user.
 -- A user is found by (issuer, provider_user_id), never by email.

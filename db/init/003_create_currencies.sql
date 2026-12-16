@@ -13,8 +13,8 @@ CREATE TABLE IF NOT EXISTS currencies (
 -- others: "$" is only USD, and the other dollars and the yuan use a prefix (A$, CN¥).
 -- Receipts are in English, so a symbol is Latin-alphabet text or a currency sign; AED has no
 -- symbol of its own in Latin letters, so its code is used.
--- PHP stays in the list because it is the DEFAULT_CURRENCY in the API's .env; the API can't
--- fall back to a default that is missing from this table.
+-- PHP stays in the list because it is the default_currency of every new user (see 005);
+-- users.default_currency refers to this table, so PHP can't be removed while it is used.
 -- Add, change or remove rows with the /currencies endpoints.
 --
 -- To add these to a database that already exists, run this INSERT on its own. It skips
