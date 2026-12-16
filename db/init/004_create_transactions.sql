@@ -2,8 +2,10 @@ CREATE TABLE IF NOT EXISTS transactions (
     id UUID PRIMARY KEY,
     -- TODO: make NOT NULL once users and authentication exist
     user_id UUID,
-    receipt_id UUID NOT NULL REFERENCES receipts (id),
-    -- Chosen by the LLM from the categories table when the transaction is saved
+    -- NULL for a transaction the user entered by hand, without a receipt
+    receipt_id UUID REFERENCES receipts (id),
+    -- One of the user's categories: chosen by the user for a manual transaction, or by
+    -- the LLM from the user's expense categories when a receipt is saved
     category_id UUID NOT NULL REFERENCES categories (id),
     -- The currency of every amount in the transaction, from the currencies table
     currency_id UUID NOT NULL REFERENCES currencies (id),
