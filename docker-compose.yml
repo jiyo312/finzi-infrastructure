@@ -60,6 +60,10 @@ services:
       S3_ENDPOINT_URL: http://ministack:4566
       POSTGRES_HOST: postgres
       POSTGRES_PORT: 5432
+      # Check the source for changes on a timer instead of waiting for file events.
+      # Docker Desktop on macOS often doesn't deliver events for folders created
+      # after the container started, so edits in a new folder didn't reload the API.
+      WATCHFILES_FORCE_POLLING: "true"
     volumes:
       # Bind mount the source so code changes reload without a rebuild
       - ../finzi-api/src:/app/src
