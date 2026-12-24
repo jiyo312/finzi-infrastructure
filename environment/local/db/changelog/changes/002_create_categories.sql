@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset finzi:002-create-categories
 -- The starting set of categories. Every new user gets their own copy of these rows in
 -- the categories table (see the users repository in the API), and can then add, edit
 -- or delete their copies. Editing this table only affects users created afterwards.

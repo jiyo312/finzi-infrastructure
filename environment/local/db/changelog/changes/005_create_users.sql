@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset finzi:005-create-users
 CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY,
     -- Not unique: two identity providers may report the same email for different accounts
@@ -9,11 +12,6 @@ CREATE TABLE IF NOT EXISTS users (
         REFERENCES currencies (currency_code) ON UPDATE CASCADE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
--- For a database created before default_currency existed; does nothing on a new one
-ALTER TABLE users
-    ADD COLUMN IF NOT EXISTS default_currency VARCHAR(3) NOT NULL DEFAULT 'PHP'
-        REFERENCES currencies (currency_code) ON UPDATE CASCADE;
-
 -- Links an external login (for example a Google account) to an internal user.
 -- A user is found by (issuer, provider_user_id), never by email.
 CREATE TABLE IF NOT EXISTS user_identities (

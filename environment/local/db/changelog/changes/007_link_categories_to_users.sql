@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset finzi:007-link-categories-to-users splitStatements:false
 -- categories is created in 002, before the users table (005), so its foreign key to
 -- users is added here. Deleting a user deletes their categories.
 DO $$

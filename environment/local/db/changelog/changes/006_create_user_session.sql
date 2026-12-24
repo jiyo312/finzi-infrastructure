@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset finzi:006-create-user-session
 -- One row per logged-in browser. The session_id is the value of the session cookie.
 CREATE TABLE IF NOT EXISTS user_session (
     session_id VARCHAR(64) PRIMARY KEY,

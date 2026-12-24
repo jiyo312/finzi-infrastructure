@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset finzi:004-create-transactions
 CREATE TABLE IF NOT EXISTS transactions (
     id UUID PRIMARY KEY,
     -- TODO: make NOT NULL once users and authentication exist

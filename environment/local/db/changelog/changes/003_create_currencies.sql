@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset finzi:003-create-currencies
 CREATE TABLE IF NOT EXISTS currencies (
     id UUID PRIMARY KEY,
     -- ISO 4217 code, for example PHP
@@ -16,14 +19,6 @@ CREATE TABLE IF NOT EXISTS currencies (
 -- PHP stays in the list because it is the default_currency of every new user (see 005);
 -- users.default_currency refers to this table, so PHP can't be removed while it is used.
 -- Add, change or remove rows with the /currencies endpoints.
---
--- To add these to a database that already exists, run this INSERT on its own. It skips
--- the codes that are already there; to change a value that is already stored, use
--- UPDATE currencies SET currency_name = ... WHERE currency_code = ...
--- A database created before currency_name existed also needs:
---   ALTER TABLE currencies ADD COLUMN currency_name VARCHAR(100);
--- then an UPDATE for each row, then:
---   ALTER TABLE currencies ALTER COLUMN currency_name SET NOT NULL;
 INSERT INTO currencies (id, currency_code, currency_name, currency_symbol)
 SELECT gen_random_uuid(), v.currency_code, v.currency_name, v.currency_symbol
 FROM (VALUES

@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset finzi:001-create-receipts
 CREATE TABLE IF NOT EXISTS receipts (
     id UUID PRIMARY KEY,
     -- TODO: make NOT NULL once users and authentication exist

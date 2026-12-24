@@ -1,3 +1,6 @@
+--liquibase formatted sql
+
+--changeset finzi:008-create-conversations
 -- One chat thread between a user and the Ask Finzi agent.
 CREATE TABLE IF NOT EXISTS conversations (
     id UUID PRIMARY KEY,
