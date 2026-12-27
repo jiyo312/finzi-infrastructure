@@ -32,6 +32,14 @@ resource "aws_key_pair" "jenkins" {
   public_key = file("~/.ssh/jenkins-key.pub")
 }
 
+data "aws_ssm_parameter" "ip" {
+  name            = "/finzi/dev/ec2/my-ip"
+  with_decryption = true
+}
+
+# data.aws_ssm_parameter.example.value
+
+
 resource "aws_security_group" "jenkins" {
   name = "jenkins-sg"
 
@@ -39,14 +47,14 @@ resource "aws_security_group" "jenkins" {
     from_port = 8080
     to_port   = 8080
     protocol  = "tcp"
-    cidr_blocks = ["49.147.69.207/32"]
+    cidr_blocks = [data.aws_ssm_parameter.ip.value]
   }
 
   ingress {
     from_port = 22
     to_port   = 22
     protocol  = "tcp"
-    cidr_blocks = ["49.147.69.207/32"]
+    cidr_blocks = [data.aws_ssm_parameter.ip.value]
   }
 
 
