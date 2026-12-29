@@ -7,6 +7,10 @@ resource "aws_instance" "fastapi" {
   user_data_replace_on_change = true
   iam_instance_profile = aws_iam_instance_profile.fastapi.name
 
+  # The API reads POSTGRES_HOST from this parameter at startup, so it must hold the database
+  # address before this instance boots
+  depends_on = [aws_ssm_parameter.postgres_host]
+
   # Hop limit 2 lets containers reach the instance metadata service (the role credentials);
   # the default of 1 drops the response at Docker's network bridge.
   metadata_options {
