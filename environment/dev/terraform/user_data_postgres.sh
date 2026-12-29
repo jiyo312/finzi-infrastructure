@@ -17,9 +17,17 @@ retry() {
   return 1
 }
 
-yum update -y
-yum install -y docker
-systemctl enable --now docker
+# Update package cache
+sudo yum update -y
+
+# Install Docker
+sudo yum install -y docker
+
+# Activate the Docker now and on every boot, so the container restarts after a reboot
+sudo systemctl enable --now docker
+
+# Add ec2 to the docker group to run docker commands without sudo
+sudo usermod -a -G docker ec2-user
 
 # The volume is attached by Terraform after the instance starts, so wait for it. It shows up
 # as /dev/sdf, /dev/xvdf or /dev/nvme1n1 depending on the instance type.
