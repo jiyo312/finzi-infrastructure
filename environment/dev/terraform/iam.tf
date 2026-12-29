@@ -57,11 +57,11 @@ data "aws_iam_policy_document" "fastapi" {
     ]
   }
 
-  # The JSON secret finzi/dev. Secrets Manager appends a 6 character suffix to the ARN.
+  # The JSON secret /finzi/dev/secrets. Secrets Manager appends a 6 character suffix to the ARN.
   statement {
     sid       = "SecretsManager"
     actions   = ["secretsmanager:GetSecretValue"]
-    resources = ["arn:aws:secretsmanager:${local.region}:${local.account_id}:secret:finzi/dev-??????"]
+    resources = ["arn:aws:secretsmanager:${local.region}:${local.account_id}:secret:/finzi/dev/secrets-??????"]
   }
 
   # Read-only, to look up the database endpoint. Connecting to the database is a network

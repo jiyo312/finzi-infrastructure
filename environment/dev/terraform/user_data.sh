@@ -16,7 +16,7 @@ sudo systemctl enable --now docker
 sudo usermod -a -G docker ec2-user
 
 # Run finzi-api from Docker Hub. Only ENVIRONMENT and AWS_REGION are set here: the API reads
-# the rest from Parameter Store (/finzi/dev/*) and Secrets Manager (finzi/dev) with the
+# the rest from Parameter Store (/finzi/dev/*) and Secrets Manager (/finzi/dev/secrets) with the
 # instance's IAM role. No access keys and no secrets in this script.
 sudo docker run -d --name finzi-api \
   --restart unless-stopped \
