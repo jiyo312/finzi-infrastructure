@@ -19,6 +19,15 @@ resource "aws_security_group" "postgres" {
     security_groups = [aws_security_group.fastapi.id]
   }
 
+  # Your own machine, for running Liquibase or psql by hand. The traffic is not encrypted,
+  # so remove this rule when you no longer need it.
+  ingress {
+    from_port   = 5432
+    to_port     = 5432
+    protocol    = "tcp"
+    cidr_blocks = [data.aws_ssm_parameter.dev-ip-address.value]
+  }
+
   ingress {
     from_port   = 22
     to_port     = 22

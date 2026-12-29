@@ -47,7 +47,7 @@ services:
 
   liquibase:
     image: liquibase/liquibase:postgres
-    # Applies the changesets in db/changelog, then exits
+    # Applies the changesets in liquibase/changelog, then exits
     command:
       - --searchPath=/liquibase/changelog
       - --changeLogFile=db.changelog-master.yaml
@@ -56,7 +56,7 @@ services:
       - --password=${POSTGRES_PASSWORD:-postgres}
       - update
     volumes:
-      - ./db/changelog:/liquibase/changelog:ro
+      - ./liquibase/changelog:/liquibase/changelog:ro
     depends_on:
       postgres:
         condition: service_healthy

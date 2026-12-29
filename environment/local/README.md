@@ -19,7 +19,7 @@ Run all commands from this folder (`finzi-infrastructure/environment/local`) unl
    docker-compose up -d
    ```
 
-   The `liquibase` service applies the changesets in `db/changelog/changes` to Postgres, then exits. To change the schema, add a new numbered `.sql` file there. Never edit one that has already run.
+   The `liquibase` service applies the changesets in `liquibase/changelog/changes` to Postgres, then exits. To change the schema, add a new numbered `.sql` file there. Never edit one that has already run.
 
 2. Create the AWS resources in MiniStack:
 
