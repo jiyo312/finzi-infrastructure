@@ -46,11 +46,22 @@ data "aws_ssm_parameter" "dev-ip-address" {
 resource "aws_security_group" "fastapi" {
   name = "fastapi-sg"
 
+  # Caddy ends HTTPS here and forwards to the API on the instance. Port 8000 is no longer open:
+  # the API listens on the instance's loopback address only.
+  # Port 80 is also what Let's Encrypt connects to when it checks that the domain is ours, so
+  # both ports must be open to the internet.
   ingress {
-    from_port = 8000
-    to_port   = 8000
-    protocol  = "tcp"
-    cidr_blocks = [data.aws_ssm_parameter.client-ip-address.value]
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  ingress {
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
   }
 
   ingress {

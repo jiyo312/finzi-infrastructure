@@ -22,5 +22,26 @@ sudo docker run -d --name finzi-api \
   --restart unless-stopped \
   -e ENVIRONMENT=dev \
   -e AWS_REGION=ap-southeast-1 \
-  -p 8000:8000 \
+  -p 127.0.0.1:8000:8000 \
   jiyo312/finzi-api:latest
+
+# Caddy ends HTTPS in front of the API: it gets a free Let's Encrypt certificate for the domain
+# and renews it by itself. DNS for api.jiyopagtananan.com must already point at this
+# instance's Elastic IP (hostinger.tf), or the certificate request fails; Caddy retries.
+# It runs on the host network, so it can reach the API on 127.0.0.1:8000, which is not
+# open to the internet. The volumes keep the certificate across container restarts.
+sudo mkdir -p /etc/caddy
+sudo tee /etc/caddy/Caddyfile > /dev/null <<'CADDYFILE'
+api.jiyopagtananan.com {
+  reverse_proxy 127.0.0.1:8000
+}
+CADDYFILE
+
+sudo docker run -d --name caddy \
+  --restart unless-stopped \
+  --network host \
+  -v /etc/caddy/Caddyfile:/etc/caddy/Caddyfile:ro \
+  -v caddy_data:/data \
+  -v caddy_config:/config \
+  caddy:2
+
