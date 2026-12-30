@@ -19,6 +19,18 @@ resource "aws_instance" "fastapi" {
   }
 }
 
+# A fixed public address for the API. Without it, the instance gets a new public IP whenever
+# it is replaced (every change to user_data does that) or stopped and started, and the DNS
+# record would point at an address that no longer belongs to it.
+resource "aws_eip" "fastapi" {
+  domain   = "vpc"
+  instance = aws_instance.fastapi.id
+
+  tags = {
+    Name = "finzi-fastapi-dev"
+  }
+}
+
 data "aws_key_pair" "fastapi" {
   key_name = "fastapi_key_pair"
 }
