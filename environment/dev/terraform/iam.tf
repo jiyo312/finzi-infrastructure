@@ -63,14 +63,7 @@ data "aws_iam_policy_document" "fastapi" {
     actions   = ["secretsmanager:GetSecretValue"]
     resources = ["arn:aws:secretsmanager:${local.region}:${local.account_id}:secret:finzi/dev/secrets-??????"]
   }
-
-  # Read-only, to look up the database endpoint. Connecting to the database is a network
-  # and password matter (security group and the POSTGRES_* settings), not an IAM one.
-  statement {
-    sid       = "RdsDescribe"
-    actions   = ["rds:DescribeDBInstances", "rds:DescribeDBClusters"]
-    resources = ["*"]
-  }
+  
 }
 
 resource "aws_iam_role_policy" "fastapi" {

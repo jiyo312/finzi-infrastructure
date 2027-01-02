@@ -3,7 +3,7 @@
 # bucket, through an origin access control (OAC) and the bucket policy at the end of this file.
 resource "aws_s3_bucket" "web" {
   # Bucket names are global, so the account id keeps this one unique
-  bucket = "finzi-web-dev-${local.account_id}"
+  bucket = "finzi-dev-react-${local.account_id}"
 
   # Terraform refuses to delete the bucket while it still holds files
   force_destroy = false
